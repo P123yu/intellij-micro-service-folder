@@ -1,0 +1,63 @@
+Step 1: Create a Physical Parent Folder
+Decide where you want your main project to live (for example, on your D:\ drive).
+Create a new folder there. Let's call it my-backend-services (or whatever name you want for the parent).
+
+Step 2: Move Your Existing Projects
+Go to D:\authentication-service, cut the folder, and paste it inside the new my-backend-services folder.
+Go to C:\Users\piyush_kumar\Desktop\Other, cut the folder, and paste it inside the new my-backend-services folder.
+
+Your file explorer should now look like this:
+D:\my-backend-services\
+    ├── authentication-service\
+    └── Other\
+
+Step 3: Open the New Parent Project in IntelliJ
+Open IntelliJ IDEA.
+Click on File > Open.
+Navigate to and select your new parent folder (D:\my-backend-services) and click OK.
+IntelliJ will now show a single parent folder at the top, with your two services inside it.
+
+
+Step 4:
+If you are using Maven:
+
+Create a new file named pom.xml directly inside the my-backend-services folder and add this basic structure:
+
+Xml
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.yourcompany</groupId>
+    <artifactId>my-backend-services</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>authentication-service</module>
+        <module>Other</module>
+    </modules>
+</project>
+Once you save this, right-click the pom.xml and select "Add as Maven Project". IntelliJ will automatically recognize them as sub-modules of a single parent service.
+
+
+
+// if both service already have git committed then  ================================================================================================================================
+
+git rm -r --cached Other -f
+git rm -r --cached authentication-service -f
+
+. Delete the hidden .git folders inside the sub-projects:
+(This will permanently remove the independent git history of these sub-projects. Make sure you don't have unpushed changes you care about in their separate histories).
+
+Powershell
+Remove-Item -Force -Recurse .\Other\.git
+Remove-Item -Force -Recurse .\authentication-service\.git
+
+3. Now, add everything to the parent repository:
+
+Powershell
+git add .
+git commit -m "Initial commit for parent service monorepo"
+
+Now, you have one single Git repository that manages both services together!
+
+
